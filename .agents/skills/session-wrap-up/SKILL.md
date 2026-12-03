@@ -56,25 +56,28 @@ Overwrite `ai_docs/active_state.md` with a concise snapshot for the next session
 ## 4. Git Commit & Push
 
 Target remote repository: `https://github.com/martinchoi85-lang/my-life-logger.git`
+Target branch: `main`
 
-1. Check git remote configuration:
+1. Check git remote and branch configuration:
    ```powershell
    git remote -v
+   git branch --show-current
    ```
    - If `origin` is not configured, add it:
      `git remote add origin https://github.com/martinchoi85-lang/my-life-logger.git`
    - If `origin` points to a different URL, stop and warn the user before pushing.
+   - Ensure the active branch is `main` (`git checkout main` or `git branch -M main` if renaming from an uninitialized default branch).
 2. Inspect working tree status:
    ```powershell
    git status
    ```
    - Verify `.env`, local uploads (`backend/uploads/*` except `.gitkeep`), and sensitive files are NOT tracked or staged.
-3. Stage changes, commit with a concise descriptive message, and push the current branch:
+3. Stage changes, commit with a concise descriptive message, and push to `origin/main`:
    ```powershell
    git add -A
    git status
    git commit -m "<type>: <concise summary of session work>"
-   git push -u origin HEAD
+   git push -u origin main
    ```
    - Never force-push (`--force`).
    - If `git push` fails due to authentication, permissions, or remote divergence, stop and report the exact error to the user.
