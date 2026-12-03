@@ -26,3 +26,4 @@
 - PostgreSQL `pgvector` 확장 확인 (`SELECT extname FROM pg_extension WHERE extname = 'vector';` → `vector`).
 - `docker compose exec -T backend alembic upgrade head` → `0001_initial_schema` 적용 완료.
 - `docker compose exec -T -e BACKEND_URL=http://127.0.0.1:8000 backend pytest -v tests/test_api_e2e.py` → `1 passed in 1.82s`.
+
